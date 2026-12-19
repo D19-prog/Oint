@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oint — Write & Reflect</title>
+  <style>
+<link rel="stylesheet" href="./style.css">
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="header-top">
+        <div class="brand">Oint</div>
+        <div class="menu-wrapper">
+          <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+          <div class="dropdown" id="menuDropdown">
+            <button onclick="switchView('profile')">👤 Profile</button>
+            <button onclick="switchView('saved')">🔖 Saved Articles</button>
+            <button id="themeToggleBtn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="write-trigger" onclick="openEditor()">
+        <span class="pen">✎</span>
+        <span>Write a story, reflection, or diary entry...</span>
+      </div>
+    </header>
+
+    <main id="mainContent"></main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home" onclick="switchView('home')">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </span>
+        <span>Home</span>
+      </button>
+
+      <button class="nav-item" data-view="journals" onclick="switchView('journals')">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span>Journals</span>
+      </button>
+
+      <button class="nav-item" data-view="messages" onclick="switchView('messages')">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </span>
+        <span>Messages</span>
+      </button>
+
+      <button class="nav-item" data-view="activities" onclick="switchView('activities')">
+        <span class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"></path>
+          </svg>
+        </span>
+        <span>Activities</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="editor-overlay" id="editorOverlay">
+    <div class="editor-sheet">
+      <div class="editor-top">
+        <button class="btn-ghost" onclick="closeEditor()">Cancel</button>
+        <button class="btn-primary" onclick="saveEntry()">Save Entry</button>
+      </div>
+
+      <div class="privacy-toggle">
+        <button id="togglePrivate" class="privacy-option selected-private" onclick="setPrivacy('private')">
+          🔒 Keep in Journal (Private)
+        </button>
+        <button id="togglePublic" class="privacy-option" onclick="setPrivacy('public')">
+          🌿 Share to Home (Public)
+        </button>
+      </div>
+
+            <div class="editor-meta-row">
+        <span id="draftStatus">Drafts auto-save locally</span>
+        <button type="button" class="focus-btn" id="focusToggleBtn" onclick="toggleFocusMode()">Focus Mode</button>
+      </div>
+
+      <input type="text" id="entryTitle" class="editor-title" placeholder="Title your piece..." />
+      <select id="entryTag" class="tag-select">
+        <option value="Reflection">Tag: Reflection</option>
+        <option value="Poetry">Tag: Poetry</option>
+        <option value="Gratitude">Tag: Gratitude</option>
+        <option value="Draft">Tag: Draft</option>
+      </select>
+      <textarea id="entryBody" class="editor-textarea" placeholder="Begin writing here..."></textarea>
+    </div>
+  </div>
+
+  <script>
+       <script src="./script.js"></script> 
+  </script>
+</body>
+</html>
